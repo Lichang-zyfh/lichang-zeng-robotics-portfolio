@@ -10,17 +10,17 @@ My current focus is **learning-based whole-body control and simulation-to-real t
 
 ### Humanoid Whole-Body Balance and Target-Reaching Control *(Final Year Project — in progress)*
 
-**[Project repository](https://github.com/Lichang-zyfh/FYP)**  
-**Platform:** Unitree H1-2 humanoid robot · Isaac Lab · PPO
+**[Project source and results](https://github.com/Lichang-zyfh/FYP/tree/codex/simulation-sim2sim-20261130)** · **[Sim-to-sim validation](https://github.com/Lichang-zyfh/FYP/tree/codex/simulation-sim2sim-20261130/H1_2_Deployment)**
 
-I am developing a simulation-first study of whole-body standing balance during single-arm 3D target reaching. The central question is whether a unified policy can coordinate reaching and balance, and whether structured advantage assignment and balance-aware rewards improve this coordination.
+**Platform:** Unitree H1-2 humanoid robot · Isaac Lab / PhysX · MuJoCo · PPO · Unitree SDK2 / DDS
 
-- Compare an IK/PD standing baseline with Vanilla PPO, Advantage Mixing PPO, and CoM- and ZMP-reward variants.
-- Use a 21-DoF joint-position policy while the low-level PD controller tracks actions at 50 Hz.
-- Evaluate target-reaching success, balance/fall safety, disturbance recovery, action smoothness, and control effort under target, payload, push, and dynamics variation.
-- Follow a reproducible protocol with fixed training/evaluation conditions, five training seeds, held-out evaluation scenarios, checkpoints, and experiment manifests.
+I built a simulation pipeline for single-arm 3D reaching while the H1-2 maintains standing balance. The policy takes a 79-dimensional observation and outputs 21 joint-position offsets at 50 Hz.
 
-**Status:** experiment specification and simulator/asset-validation stages completed; formal training and evaluation are forthcoming. No sim-to-real or performance claim is made before these experiments are complete.
+- Trained and evaluated B1–B4 across two curriculum routes and five seeds per method and route. Compared unified PPO, Advantage Mixing, and CoM- and ZMP-based reward variants on matched evaluation cases.
+- Ran curriculum ablations and evaluated a capture-point precision gate in B5. On the shared F4 benchmark, old-C0 B1 achieved 84.4% safe final precision within 25 mm, compared with 71.2% for full B5 and 78.0% for B5 without precision gating.
+- Transferred a frozen B1 standing policy to MuJoCo and validated the closed loop through an isolated Unitree SDK2/DDS bridge. The corrected bridge passed 22 registered closed-loop and fault-injection tests.
+
+**Status:** Formal simulation and standing sim-to-sim evaluation are complete. Physical H1-2 validation remains pending.
 
 ---
 
