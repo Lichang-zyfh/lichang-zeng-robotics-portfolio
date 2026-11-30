@@ -100,6 +100,7 @@ Developed a visual grasping pipeline for object pickup and placement in an unstr
 
 In this RBE301TC team project, we used a fixed USB camera and a suction gripper to pick up coloured blocks and move them to predefined drop locations. I wrote the robot control software, built the operator interface, and integrated the team's vision model with the motion pipeline.
 
+- Assembling a SCARA robot from scratch by hand, from zero to one.
 - Modelled the SCARA arm in MATLAB/Simulink and verified its forward and inverse kinematics, Cartesian trajectories, and reachable workspace.
 - Converted detected block centres into motor commands using camera calibration, inverse kinematics, and position-dependent compensation.
 - Built an operator console for target selection, homing, manual jogging, suction control, and serial diagnostics.
