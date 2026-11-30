@@ -88,6 +88,23 @@ Developed a visual grasping pipeline for object pickup and placement in an unstr
 - Combined image segmentation, depth sensing, and forward kinematics to estimate grasp-relevant object positions.
 - Executed autonomous grasp-and-place behavior with a 6-DoF robot arm.
 
+---
+
+### 3-DoF SCARA Robot for Vision-Guided Block Sorting
+
+[Demo video](PASTE_YOUTUBE_URL_HERE)
+
+**Stack:** Python · OpenCV · YOLO11 Pose · Arduino Mega2560 · MATLAB/Simulink · Simscape Multibody
+
+In this RBE301TC team project, we used a fixed USB camera and a suction gripper to pick up coloured blocks and move them to predefined drop locations. I wrote the robot control software, built the operator interface, and integrated the team's vision model with the motion pipeline.
+
+- Modelled the SCARA arm in MATLAB/Simulink and verified its forward and inverse kinematics, Cartesian trajectories, and reachable workspace.
+- Converted detected block centres into motor commands using camera calibration, inverse kinematics, and position-dependent compensation.
+- Built an operator console for target selection, homing, manual jogging, suction control, and serial diagnostics.
+- The team also tested pre-grasp visual feedback, using a tracked tool reference to iteratively correct XY alignment before suction.
+
+---
+
 ## Research and engineering experience
 
 - **Robot social navigation research:** Proposed an Interaction-Prior Attention Network for dynamic crowd navigation; evaluated against ORCA, SARL, and RGL using OOD environments, ablations, attention visualization, and trajectory analysis.
