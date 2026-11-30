@@ -52,16 +52,18 @@ Developed a 12-DoF bipedal robot that detects obstacles and targets, estimates t
 
 ---
 
-### Autonomous Navigation and SLAM on TurtleBot3
+### TurtleBot3: Autonomous Navigation and Vision-Guided Mobile Manipulation
 
-**[Demo video](https://www.youtube.com/watch?v=VpFFS7rriPE)**  
-**Stack:** ROS2 · Gazebo · TurtleBot3 Waffle · Cartographer · Nav2 · AMCL
+**[Mobile manipulation demo · Nov. 2026](https://youtu.be/R1uOWeSRUu0?si=u3UcXKQ9CGMWSqGW)** · **[Original navigation demo](https://www.youtube.com/watch?v=VpFFS7rriPE)**  
+**Platform:** TurtleBot3 Waffle · Camera · Robot arm  
+**Navigation stack:** ROS 2 · Gazebo · Cartographer · Nav2 · AMCL
 
-Designed, simulated, and deployed an indoor mobile-robot navigation workflow from mapping to autonomous execution.
+This project started with indoor mapping, localization, and autonomous navigation on TurtleBot3. The November 2026 extension integrated camera-based block detection, mobile navigation, and arm motion into a single pick, carry, and place task.
 
-- Built a ROS2–Gazebo digital twin and used Cartographer for LiDAR mapping.
-- Deployed AMCL localization and the Nav2 navigation stack on TurtleBot3 Waffle.
-- Implemented a Python middleware node that corrected message-type and timestamp incompatibilities between the navigation stack and low-level hardware interface.
+- Built a ROS 2 simulation in Gazebo, used Cartographer for LiDAR mapping, and deployed AMCL localization and Nav2 on a physical TurtleBot3 Waffle.
+- Implemented a Python middleware node to resolve message type and timestamp mismatches between the navigation stack and the low-level hardware interface.
+- Integrated camera-based block detection with navigation and arm control so the robot could approach the block, pick it up, and stow it on its upper deck.
+- Demonstrated onboard transport and unloading: the base carried the block to the destination, where the arm retrieved it from the deck and placed it at the drop-off location.
 
 ---
 
@@ -92,7 +94,7 @@ Developed a visual grasping pipeline for object pickup and placement in an unstr
 
 ### 3-DoF SCARA Robot for Vision-Guided Block Sorting
 
-[Demo video](PASTE_YOUTUBE_URL_HERE)
+[Demo video](https://xjtlums-my.sharepoint.com/:v:/g/personal/lichang_zeng23_student_xjtlu_edu_cn/IQAeg-1HaXHORpr_Hy2gSYFcAdUo4gv7bBB5JeuCTRJQr6g?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=y3ejx3)
 
 **Stack:** Python · OpenCV · YOLO11 Pose · Arduino Mega2560 · MATLAB/Simulink · Simscape Multibody
 
